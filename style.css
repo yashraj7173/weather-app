@@ -1,0 +1,168 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#0f172a,#1e3a8a);
+}
+
+.container{
+    width:400px;
+    padding:30px;
+    border-radius:30px;
+    background:rgba(255,255,255,0.12);
+    backdrop-filter:blur(20px);
+    box-shadow:0 15px 40px rgba(0,0,0,.35);
+    color:white;
+}
+
+h1{
+    text-align:center;
+    margin-bottom:25px;
+    font-size:2rem;
+}
+
+.search-box{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+#city{
+    width:100%;
+    padding:15px;
+    border:none;
+    outline:none;
+    border-radius:15px;
+    font-size:16px;
+}
+
+#btn,
+#locationBtn{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:15px;
+    background:#38bdf8;
+    color:white;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+}
+
+#btn:hover,
+#locationBtn:hover{
+    transform:translateY(-2px);
+}
+
+#weather{
+    margin-top:25px;
+    text-align:center;
+}
+
+.icon{
+    font-size:70px;
+    margin-bottom:10px;
+}
+
+.temp{
+    font-size:90px;
+    font-weight:700;
+    line-height:1;
+}
+
+#weather h2{
+    margin-top:10px;
+    font-size:32px;
+}
+
+.condition{
+    font-size:20px;
+    opacity:.9;
+    margin:10px 0 25px;
+}
+
+.details{
+    display:flex;
+    gap:10px;
+    flex-wrap: wrap;
+}
+
+.card{
+    flex:1;
+    padding:12px;
+    border-radius:18px;
+    background:rgba(255,255,255,.12);
+    border:1px solid rgba(255,255,255,.15);
+}
+
+.card h3{
+    font-size:14px;
+    margin-bottom:8px;
+    white-space:nowrap;
+}
+
+.card p{
+    font-size:22px;
+    font-weight:bold;
+}
+.forecast{
+    margin-top:25px;
+}
+.forecast-container{
+    display:flex;
+    gap:10px;
+    justify-content:center;
+    margin-top:10px;
+}
+
+.forecast-card{
+    flex:1;
+    background:rgba(255,255,255,.12);
+    border:1px solid rgba(255,255,255,.15);
+    border-radius:15px;
+    padding:10px;
+    text-align:center;
+}
+.forecast-card{
+    background:rgba(0,0,0,.15);
+    border:none;
+    border-radius:12px;
+    padding:12px;
+}
+
+.forecast-card p{
+    font-size:14px;
+    margin-bottom:8px;
+    
+}
+
+.forecast-card h4{
+    font-size:18px;
+}
+.spinner{
+    width:50px;
+    height:50px;
+    border:5px solid rgba(255,255,255,.3);
+    border-top:5px solid white;
+    border-radius:50%;
+    margin:20px auto;
+    animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+    from{
+        transform:rotate(0deg);
+    }
+    to{
+        transform:rotate(360deg);
+    }
+}
