@@ -1,229 +1,119 @@
-const btn=document.querySelector('#btn')
-const city=document.querySelector('#city')
-const weather=document.querySelector('#weather')
-const body = document.body
-btn.addEventListener('click',async function(){
-    if(city.value === ""){
-    weather.innerText = "Enter a city name"
-    return
-}
-  weather.innerHTML = `
-<div class="spinner"></div>
-<p>Loading Weather...</p>
-`
-    try{
-       
-    const cityName = city.value
+const btn = document.querySelector("#btn");
+const city = document.querySelector("#city");
+const weather = document.querySelector("#weather");
+const news = document.querySelector("#news");
 
-        const response = await fetch(
+
+const GEMINI_API_KEY = "AQ.AbAQ.Ab8RN6K7EqeQcLeVJweFUq1YDnP3yhbh__HFxGkTwLq_no8yrg8RN6Ist0wnl4c8YOoVn16X-V9UCujvJUSUHRy_gE6i9hjBjQ_API_KEY";
+btn.addEventListener("click", async () => {
+
+    const cityName = city.value.trim();
+
+    if (cityName === "") {
+        alert("Enter City");
+        return;
+    }
+
+    try {
+
+        // WEATHER API
+
+        const weatherRes = await fetch(
             `https://wttr.in/${cityName}?format=j1`
-        )
-     
-   const data=await response.json();
-   let forecast = ""
+        );
 
-for(let i = 0; i < 3; i++){
+        const weatherData = await weatherRes.json();
 
-forecast += `
-<div class="forecast-card">
-    <p>${data.weather[i].date.slice(5)}</p>
-    <h4>
-        ${data.weather[i].maxtempC}° /
-        ${data.weather[i].mintempC}°
-    </h4>
-</div>
-`
+        const current = weatherData.current_condition[0];
 
-}
-   console.log(data.weather)
-      if(!data.current_condition){
-    weather.innerText = "City not found ❌"
-    return
-}
-   console.log(data);
-   console.log(data.current_condition[0].temp_C)
-  const condition = data.current_condition[0].weatherDesc[0].value.toLowerCase()
+        weather.innerHTML = `
+        <div class="weather-card">
+            <h2>${cityName}</h2>
+            <h1>${current.temp_C}°C</h1>
+            <p>${current.weatherDesc[0].value}</p>
+            <p>Humidity: ${current.humidity}%</p>
+            <p>Wind: ${current.windspeedKmph} km/h</p>
+        </div>
+        `;
+        // NEWS API
 
-let icon = "☀️"
-body.style.background =
-"linear-gradient(to right, #56ccf2, #2f80ed)"
+        const rssUrl =
+            `https://news.google.com/rss/search?q=${cityName}`;
 
-if(condition.includes("cloud")){
-    icon = "☁️"
-    body.style.background = "linear-gradient(to right, #bdc3c7, #2c3e50)"
-}
+        const newsRes = await fetch(
+            `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}`
+        );
 
-else if(condition.includes("rain")){
-    icon = "🌧️"
-       body.style.background = "linear-gradient(to right, #4b79a1, #283e51)"
-}
-else if(condition.includes("snow")){
-    icon = "❄️"
-        body.style.background =
-    "linear-gradient(to right, #e6dada, #274046)"
+        const newsData = await newsRes.json();
 
-}
-else if(condition.includes("thunder")){
-    icon = "⛈️"
-        body.style.background =
-    "linear-gradient(to right, #232526, #414345)"
+        news.innerHTML = "";
 
-}
-weather.innerHTML = `
-<div class="icon">${icon}</div>
-
-<div class="temp">
-${data.current_condition[0].temp_C}°
-</div>
-
-<h2>${cityName}</h2>
-
-<div class="condition">
-${data.current_condition[0].weatherDesc[0].value}
-</div>
-
-<div class="details">
-
-    <div class="card">
-        <h3>💧 Humidity</h3>
-        <p>${data.current_condition[0].humidity}%</p>
-    </div>
-
-    <div class="card">
-        <h3>🌬 Wind</h3>
-        <p>${data.current_condition[0].windspeedKmph} km/h</p>
-    </div>
-    <div class="card">
-    <h3>🥵 Feels </h3>
-    <p>${data.current_condition[0].FeelsLikeC}°C</p>
-</div>
-    
-</div>
-<div class="forecast">
-    <h3>📅 Forecast</h3>
-
-    <div class="forecast-container">
-        ${forecast}
-    </div>
-</div>
-
-
-
-`
-
-    }
-    catch(error){
-        console.log('E: ',error);
-        weather.innerHTML="No Such City Found"
-        
-    }
-   
-
-})
-const locationBtn= document.querySelector('#locationBtn')
-locationBtn.addEventListener('click',  async function(){
-    weather.innerHTML = `
-<div class="spinner"></div>
-<p>Loading Weather...</p>
-`
-    console.log('clicked');
-    
-navigator.geolocation.getCurrentPosition(
-   async function(position){
-        console.log(position.coords.latitude)
-        console.log(position.coords.longitude)
-        const lat = position.coords.latitude
-        const lon = position.coords.longitude  
-        
-        try{
-          const respo = await fetch(
-    `https://wttr.in/${lat},${lon}?format=j1`
-)
-            const dat= await respo.json();
-            let forecast = ""
-
-for(let i = 0; i < 3; i++){
-
-    forecast += `
-    <div class="forecast-card">
-        <p>${dat.weather[i].date}</p>
-        <h4>
-            ${dat.weather[i].maxtempC}° /
-            ${dat.weather[i].mintempC}°
-        </h4>
-    </div>
-    `
-}
-            const condition = dat.current_condition[0].weatherDesc[0].value.toLowerCase()
-            console.log(dat.nearest_area)
-         
- const cityName =
-dat.nearest_area[0].areaName[0].value
-
-let icon = "☀️"
-
-if(condition.includes("cloud")){
-    icon = "☁️"
-}
-else if(condition.includes("rain")){
-    icon = "🌧️"
-}
-else if(condition.includes("snow")){
-    icon = "❄️"
-}
-else if(condition.includes("thunder")){
-    icon = "⛈️"
-}
-weather.innerHTML = `
-<div class="icon">${icon}</div>
-
-<div class="temp">
-${dat.current_condition[0].temp_C}°
-</div>
-
-<h2>📍 ${cityName}</h2>
-
-<div class="condition">
-${dat.current_condition[0].weatherDesc[0].value}
-</div>
-
-<div class="details">
-
-    <div class="card">
-        <h3>💧 Humidity</h3>
-        <p>${dat.current_condition[0].humidity}%</p>
-    </div>
-
-    <div class="card">
-        <h3>🌬 Wind</h3>
-        <p>${dat.current_condition[0].windspeedKmph} km/h</p>
-    </div>
-    <div class="card">
-    <h3>🥵 Feels</h3>
-    <p>${dat.current_condition[0].FeelsLikeC}°C</p>
-   
-</div>
-
-</div>
-<div class="forecast">
-    <h3>📅 Forecast</h3>
-
-    <div class="forecast-container">
-        ${forecast}
-    </div>
-</div>
-`
-            
+        if (!newsData.items) {
+            news.innerHTML = "<h2>No News Found</h2>";
+            return;
         }
-        catch(error){
-            console.log('E: ',error);
-            
+
+        for (const article of newsData.items.slice(0, 6)) {
+
+            let summary = "Summary not available.";
+
+            try {
+
+                const geminiRes = await fetch(
+                    `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${GEMINI_API_KEY}`,
+                    {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({
+                            contents: [
+                                {
+                                    parts: [
+                                        {
+                                            text: `Summarize this news in simple English in 2-3 lines.
+
+Title:
+${article.title}
+
+Description:
+${article.description || ""}`
+                                        }
+                                    ]
+                                }
+                            ]
+                        })
+                    }
+                );
+
+                const geminiData = await geminiRes.json();
+
+                summary =
+                    geminiData.candidates?.[0]?.content?.parts?.[0]?.text ||
+                    "Summary not available.";
+
+            } catch (err) {
+                console.log("Gemini Error:", err);
+            }
+
+            news.innerHTML += `
+                <div class="news-card">
+                    <h3>${article.title}</h3>
+
+                    <p>${summary}</p>
+
+                    <a href="${article.link}" target="_blank">
+                        Read More
+                    </a>
+                </div>
+            `;
         }
     }
-)
-})
-city.addEventListener('keydown',function(event){
-    if(event.key==='Enter'){
-        btn.click();
+    catch (err) {
+        console.log(err);
+
+        weather.innerHTML = "<h2>Error Loading Weather</h2>";
+        news.innerHTML = "<h2>Error Loading News</h2>";
     }
-})
+
+});

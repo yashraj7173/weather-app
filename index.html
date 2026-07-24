@@ -3,28 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Weather.com</title>
+    <title>InfoDash</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<div class="container">
-
-    <h1>🌤 Weather App</h1>
+    <h1>InfoDash</h1>
 
     <div class="search-box">
-        <input type="text" id="city" placeholder="Enter City">
+        <input id="city" type="text" placeholder="Enter City">
         <button id="btn">Search</button>
-        <button id="locationBtn">
-    📍 Use My Location
-</button>
     </div>
 
-    <div id="weather"></div>
+    <div class="dashboard">
 
-</div>
+        <div id="weather"></div>
 
-<script src="script.js"></script>
+        <div id="news" class="news-section"></div>
+
+    </div>
+
+    <script src="script.js"></script>
 
 </body>
 </html>
